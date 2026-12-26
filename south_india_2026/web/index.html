@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>2026 South India Travel Journey — MapAnim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #050b14;
+    font-family: 'Plus Jakarta Sans', 'DejaVu Sans', system-ui, sans-serif;
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas#map {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    display: block;
+  }
+  .overlay-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  /* Subtle cinema vignette */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(5,11,20,0) 48%, rgba(3,7,15,0.68) 100%);
+    pointer-events: none;
+  }
+  /* Opening Title */
+  #opening-card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    text-align: center;
+  }
+  .open-year {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 168px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    padding-left: 0.16em;
+    background: linear-gradient(180deg, #ffffff 0%, #dbeafe 55%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 12px 42px rgba(14, 165, 233, 0.45)) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.85));
+  }
+  .open-rule {
+    width: 340px;
+    height: 2px;
+    margin: 22px 0 24px;
+    background: linear-gradient(90deg, transparent 0%, #fbbf24 30%, #38bdf8 70%, transparent 100%);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+  }
+  .open-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    padding-left: 0.28em;
+    color: #f1f5f9;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.92), 0 0 18px rgba(15,23,42,0.9);
+  }
+  .open-micro {
+    margin-top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+    color: rgba(186, 230, 253, 0.88);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.95);
+  }
+
+  /* Top-Left Chapter Card */
+  #chapter-card {
+    position: absolute;
+    top: 42px;
+    left: 48px;
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    padding: 15px 26px 15px 18px;
+    background: rgba(7, 15, 29, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 197, 255, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  .ch-bar {
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #38bdf8, #fbbf24);
+  }
+  .ch-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #7dd3fc;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ch-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #f8fafc;
+    text-transform: uppercase;
+  }
+
+  /* Top-Right Live Odometer & Mode Legend */
+  #stats-card {
+    position: absolute;
+    top: 42px;
+    right: 48px;
+    padding: 14px 24px;
+    background: rgba(7, 15, 29, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 197, 255, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    text-align: right;
+    opacity: 0;
+  }
+  .st-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .st-year {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #fbbf24;
+  }
+  .st-km {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+    color: #f8fafc;
+    min-width: 148px;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-legend {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(226, 232, 240, 0.8);
+    text-transform: uppercase;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .leg-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  /* Bottom-Center Active Leg Callout Pill */
+  #leg-pill {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 13px 28px;
+    background: rgba(6, 13, 25, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(148, 197, 255, 0.25);
+    border-radius: 999px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .lp-route {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f8fafc;
+  }
+  .lp-arrow {
+    color: rgba(148, 197, 255, 0.85);
+    margin: 0 10px;
+    font-weight: 600;
+  }
+  .lp-sep {
+    width: 1px;
+    height: 22px;
+    background: rgba(148, 197, 255, 0.28);
+  }
+  .lp-dist {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .lp-mode {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px 5px 10px;
+    border-radius: 999px;
+  }
+  .lp-mode svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  /* Final Sequence Destinations Ribbon */
+  #dest-ribbon {
+    position: absolute;
+    bottom: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 1760px;
+    padding: 16px 32px;
+    background: rgba(6, 13, 25, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(148, 197, 255, 0.24);
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+    opacity: 0;
+  }
+  .dr-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: #7dd3fc;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .dr-list {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #f1f5f9;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+  }
+  .dr-dot {
+    color: #fbbf24;
+    margin: 0 8px;
+  }
+
+  /* Final Hero Card */
+  #finale-card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+  }
+  .fin-year {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 186px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
+    line-height: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #fef3c7 45%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 14px 48px rgba(251, 191, 36, 0.45)) drop-shadow(0 6px 22px rgba(0,0,0,0.9));
+  }
+  .fin-rule {
+    width: 300px;
+    height: 2px;
+    margin: 22px 0 26px;
+    background: linear-gradient(90deg, transparent, #fb7185, #fbbf24, #38bdf8, transparent);
+  }
+  .fin-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #f8fafc;
+    text-shadow: 0 6px 28px rgba(0,0,0,0.95);
+  }
+  .fin-heart {
+    width: 36px;
+    height: 36px;
+    display: inline-block;
+    filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.85));
+  }
+  .fin-stats {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 28px;
+    background: rgba(7, 15, 29, 0.72);
+    border: 1px solid rgba(148, 197, 255, 0.25);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  }
+  .fin-stats span b {
+    color: #fbbf24;
+    font-weight: 600;
+  }
+  #fade-black {
+    position: absolute;
+    inset: 0;
+    background: #03070f;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<canvas id="map" width="1920" height="1080"></canvas>
+<div class="vignette"></div>
+
+<div class="overlay-layer">
+  <!-- Opening Title -->
+  <div id="opening-card">
+    <div class="open-year">2026</div>
+    <div class="open-rule"></div>
+    <div class="open-sub">MY 2026 TRAVEL JOURNEY</div>
+    <div class="open-micro">SOUTH INDIA • KARNATAKA &amp; TAMIL NADU</div>
+  </div>
+
+  <!-- Top-Left Chapter Badge -->
+  <div id="chapter-card">
+    <div class="ch-bar" id="ch-bar"></div>
+    <div>
+      <div class="ch-kicker" id="ch-kicker">ROUTE 01</div>
+      <div class="ch-title" id="ch-title">KARNATAKA</div>
+    </div>
+  </div>
+
+  <!-- Top-Right Stats & Legend -->
+  <div id="stats-card">
+    <div class="st-top">
+      <div class="st-year">2026</div>
+      <div class="st-km" id="st-km">0 km</div>
+    </div>
+    <div class="st-legend">
+      <div class="leg-item"><span class="leg-dot" style="background:#fbbf24;box-shadow:0 0 8px #f59e0b"></span>Car</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#38bdf8;box-shadow:0 0 8px #0ea5e9"></span>Train</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#fb7185;box-shadow:0 0 8px #f43f5e"></span>Bus</div>
+    </div>
+  </div>
+
+  <!-- Bottom-Center Active Leg Callout -->
+  <div id="leg-pill">
+    <div class="lp-route"><span id="lp-from">Hubballi</span><span class="lp-arrow">→</span><span id="lp-to">Koppal</span></div>
+    <div class="lp-sep"></div>
+    <div class="lp-dist" id="lp-dist">124 km</div>
+    <div class="lp-mode" id="lp-mode"></div>
+  </div>
+
+  <!-- Final Destinations Ribbon -->
+  <div id="dest-ribbon">
+    <div class="dr-label">12 DESTINATIONS • 2026</div>
+    <div class="dr-list" id="dr-list"></div>
+  </div>
+
+  <!-- Final Hero Card -->
+  <div id="finale-card">
+    <div class="fin-year">2026</div>
+    <div class="fin-rule"></div>
+    <div class="fin-tag">
+      <span>Miles travelled. Memories created.</span>
+      <svg class="fin-heart" viewBox="0 0 24 24" fill="#f43f5e">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </div>
+    <div class="fin-stats">
+      <span><b id="fin-km">8,922</b> km</span>
+      <span>•</span>
+      <span><b>12</b> Destinations</span>
+      <span>•</span>
+      <span><b>32</b> Journeys</span>
+    </div>
+  </div>
+
+  <div id="fade-black"></div>
+</div>
+
+<script>
+const W = 1920, H = 1080;
+const DURATION = 102.0;
+
+const MODE_STYLE = {
+  car: {
+    label: "Car",
+    color: "#fbbf24",
+    glow: "#f59e0b",
+    bg: "rgba(251, 191, 36, 0.16)",
+    border: "rgba(251, 191, 36, 0.45)",
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>`
+  },
+  train: {
+    label: "Train",
+    color: "#38bdf8",
+    glow: "#0ea5e9",
+    bg: "rgba(56, 189, 248, 0.16)",
+    border: "rgba(56, 189, 248, 0.45)",
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2l2-2h4l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V7h5v3zm2 0V7h5v3h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>`
+  },
+  bus: {
+    label: "Bus",
+    color: "#fb7185",
+    glow: "#f43f5e",
+    bg: "rgba(251, 113, 133, 0.16)",
+    border: "rgba(251, 113, 133, 0.45)",
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>`
+  }
+};
+
+// All 12 destination names in exact requested order
+const DEST_ORDER = [
+  "Hubballi", "Koppal", "Hassan", "Belur", "Chikkamagaluru", "Dharmasthala",
+  "Subrahmanya", "Sakleshpur", "Mysuru", "Bengaluru", "Chennai", "Rameswaram"
+];
+
+// Carefully tuned label placement offsets [dx, dy, textAlign] to eliminate ANY overlap!
+const LABEL_OFFSETS = {
+  "Hubballi":       [-16, -12, "right"],
+  "Koppal":         [16,  -10, "left"],
+  "Hassan":         [16,   -8, "left"],
+  "Belur":          [14,   -6, "left"],
+  "Chikkamagaluru": [14,  -12, "left"],
+  "Dharmasthala":   [-16,  -4, "right"],
+  "Subrahmanya":    [-16,  14, "right"],
+  "Sakleshpur":     [-14,  18, "right"],
+  "Mysuru":         [16,   16, "left"],
+  "Bengaluru":      [16,  -12, "left"],
+  "Chennai":        [18,   -6, "left"],
+  "Rameswaram":     [18,    6, "left"],
+};
+
+// In wide zoom shots, keep Hassan cluster clean with smart extra spread
+const LABEL_OFFSETS_WIDE = {
+  "Hubballi":       [-16, -12, "right", false],
+  "Koppal":         [16,  -10, "left",  false],
+  "Hassan":         [16,    8, "left",  false],
+  "Belur":          [14,  -22, "left",  true],
+  "Chikkamagaluru": [-16, -32, "right", true],
+  "Dharmasthala":   [-22,  -6, "right", false],
+  "Subrahmanya":    [-22,  26, "right", false],
+  "Sakleshpur":     [-6,   58, "center", true],
+  "Mysuru":         [14,   20, "left",  false],
+  "Bengaluru":      [16,  -12, "left",  false],
+  "Chennai":        [18,   -6, "left",  false],
+  "Rameswaram":     [18,    6, "left",  false],
+};
+
+// Context background cities (subtle faint labels for geographic orientation)
+const CONTEXT_CITIES = [
+  { name: "Mumbai",     lat: 19.076, lon: 72.878, minZ: 4.5, maxZ: 7.4, align: "left" },
+  { name: "Hyderabad",  lat: 17.385, lon: 78.487, minZ: 4.5, maxZ: 7.6, align: "left" },
+  { name: "Kochi",      lat: 9.931,  lon: 76.267, minZ: 5.5, maxZ: 7.9, align: "left" },
+  { name: "New Delhi",  lat: 28.614, lon: 77.209, minZ: 4.0, maxZ: 5.8, align: "left" },
+  { name: "Kolkata",    lat: 22.573, lon: 88.364, minZ: 4.0, maxZ: 5.8, align: "left" },
+  { name: "Colombo",    lat: 6.927,  lon: 79.861, minZ: 5.2, maxZ: 7.3, align: "left" },
+];
+
+// Complete list of ALL 32 journeys across Routes 1–10 in exact user order
+const CHAPTERS = [
+  {
+    id: 1, kicker: "ROUTE 01", title: "KARNATAKA", tStart: 6.0, tEnd: 10.6,
+    legs: [
+      { from: "Hubballi", to: "Koppal", km: 124, mode: "car", t0: 6.2, t1: 8.2, lane: 0 },
+      { from: "Koppal", to: "Hubballi", km: 124, mode: "car", t0: 8.5, t1: 10.4, lane: 1 },
+    ]
+  },
+  {
+    id: 2, kicker: "ROUTE 02", title: "HUBBALLI ↔ HASSAN", tStart: 10.6, tEnd: 18.0,
+    legs: [
+      { from: "Hubballi", to: "Hassan", km: 346, mode: "car",   t0: 11.1, t1: 13.2, lane: -1 },
+      { from: "Hassan", to: "Hubballi", km: 346, mode: "train", t0: 13.5, t1: 15.6, lane: 0.9 },
+      { from: "Hubballi", to: "Hassan", km: 346, mode: "train", t0: 15.9, t1: 17.8, lane: 2.0 },
+    ]
+  },
+  {
+    id: 3, kicker: "ROUTE 03", title: "BELUR & CHIKKAMAGALURU", tStart: 18.0, tEnd: 25.0,
+    legs: [
+      { from: "Hassan", to: "Belur",          km: 38,  mode: "car", t0: 19.2, t1: 20.9, lane: 0 },
+      { from: "Belur", to: "Chikkamagaluru",  km: 61,  mode: "car", t0: 21.1, t1: 22.8, lane: 0 },
+      { from: "Chikkamagaluru", to: "Hassan", km: 110, mode: "car", t0: 23.0, t1: 24.8, lane: 0 },
+    ]
+  },
+  {
+    id: 4, kicker: "ROUTE 04", title: "TEMPLE JOURNEY", tStart: 25.0, tEnd: 34.4,
+    legs: [
+      { from: "Hassan", to: "Dharmasthala",       km: 114, mode: "car",   t0: 25.7, t1: 27.6, lane: 0 },
+      { from: "Dharmasthala", to: "Subrahmanya",  km: 53,  mode: "car",   t0: 27.8, t1: 29.5, lane: 0 },
+      { from: "Subrahmanya", to: "Hassan",        km: 97,  mode: "car",   t0: 29.7, t1: 31.5, lane: 0 },
+      { from: "Hassan", to: "Hubballi",           km: 346, mode: "train", t0: 31.9, t1: 34.2, lane: 0.9 },
+    ]
+  },
+  {
+    id: 5, kicker: "ROUTE 05", title: "HUBBALLI → CHENNAI", tStart: 34.4, tEnd: 39.2,
+    legs: [
+      { from: "Hubballi", to: "Chennai", km: 757, mode: "train", t0: 35.4, t1: 39.0, lane: 0 },
+    ]
+  },
+  {
+    id: 6, kicker: "ROUTE 06", title: "COASTAL & RETURN LOOP", tStart: 39.2, tEnd: 49.0,
+    legs: [
+      { from: "Chennai", to: "Rameswaram",    km: 558, mode: "bus", t0: 39.9, t1: 42.9, lane: 0 },
+      { from: "Rameswaram", to: "Bengaluru",  km: 551, mode: "bus", t0: 43.2, t1: 46.1, lane: 0 },
+      { from: "Bengaluru", to: "Hubballi",    km: 417, mode: "bus", t0: 46.3, t1: 48.8, lane: -0.9 },
+    ]
+  },
+  {
+    id: 7, kicker: "ROUTE 07", title: "HUBBALLI ↔ MYSURU", tStart: 49.0, tEnd: 54.8,
+    legs: [
+      { from: "Hubballi", to: "Mysuru", km: 442, mode: "train", t0: 49.8, t1: 52.2, lane: -0.7 },
+      { from: "Mysuru", to: "Hubballi", km: 442, mode: "train", t0: 52.4, t1: 54.6, lane: 0.8 },
+    ]
+  },
+  {
+    id: 8, kicker: "ROUTE 08", title: "SAKLESHPUR", tStart: 54.8, tEnd: 64.0,
+    legs: [
+      { from: "Hubballi", to: "Hassan",     km: 346, mode: "train", t0: 55.2, t1: 57.1, lane: 0.9 },
+      { from: "Hassan", to: "Sakleshpur",   km: 40,  mode: "car",   t0: 58.0, t1: 59.7, lane: -0.5 },
+      { from: "Sakleshpur", to: "Hassan",   km: 40,  mode: "car",   t0: 59.9, t1: 61.6, lane: 0.6 },
+      { from: "Hassan", to: "Hubballi",     km: 346, mode: "train", t0: 62.0, t1: 63.8, lane: 2.0 },
+    ]
+  },
+  {
+    id: 9, kicker: "ROUTE 09", title: "HASSAN → MYSURU", tStart: 64.0, tEnd: 73.2,
+    legs: [
+      { from: "Hubballi", to: "Hassan", km: 346, mode: "train", t0: 64.4, t1: 66.3, lane: 0.9 },
+      { from: "Hassan", to: "Mysuru",   km: 111, mode: "car",   t0: 67.1, t1: 68.9, lane: -0.5 },
+      { from: "Mysuru", to: "Hassan",   km: 111, mode: "car",   t0: 69.1, t1: 70.9, lane: 0.6 },
+      { from: "Hassan", to: "Hubballi", km: 346, mode: "train", t0: 71.2, t1: 73.0, lane: 2.0 },
+    ]
+  },
+  {
+    id: 10, kicker: "ROUTE 10", title: "BENGALURU → CHENNAI", tStart: 73.2, tEnd: 87.8,
+    legs: [
+      { from: "Hassan", to: "Bengaluru",    km: 185, mode: "bus",   t0: 74.0, t1: 76.0, lane: 0 },
+      { from: "Bengaluru", to: "Hubballi",  km: 350, mode: "bus",   t0: 76.2, t1: 78.3, lane: -1.1 },
+      { from: "Hubballi", to: "Bengaluru",  km: 350, mode: "train", t0: 78.5, t1: 80.6, lane: 1.0 },
+      { from: "Bengaluru", to: "Chennai",   km: 331, mode: "train", t0: 80.8, t1: 83.0, lane: -0.9 },
+      { from: "Chennai", to: "Bengaluru",   km: 331, mode: "bus",   t0: 83.2, t1: 85.3, lane: 0.9 },
+      { from: "Bengaluru", to: "Hubballi",  km: 417, mode: "bus",   t0: 85.5, t1: 87.6, lane: -2.0 },
+    ]
+  }
+];
+
+// Flatten legs
+const ALL_LEGS = [];
+let totalKmAll = 0;
+CHAPTERS.forEach(ch => {
+  ch.legs.forEach(l => {
+    totalKmAll += l.km;
+    ALL_LEGS.push({ ...l, chapter: ch });
+  });
+});
+
+// Camera keyframes [time, lon, lat, zoom]
+// Smooth cubic/sine easing between keyframes!
+const CAM_KEYS = [
+  // Opening: full India
+  [0.0,  78.8, 22.0, 4.94],
+  [3.8,  78.6, 21.4, 5.05],
+  // Zoom smoothly into Hubballi-Koppal (Route 1)
+  [6.0,  75.70, 15.20, 8.20],
+  [10.3, 75.65, 15.25, 8.30],
+  // Route 2: Hubballi <-> Hassan
+  [11.3, 75.65, 14.18, 7.62],
+  [17.8, 75.65, 14.18, 7.68],
+  // Route 3: Tight zoom into Hassan -> Belur -> Chikkamagaluru (Western Ghats!)
+  [19.2, 75.92, 13.15, 9.65],
+  [24.8, 75.90, 13.15, 9.58],
+  // Route 4: Temple Journey (Hassan - Dharmasthala - Subrahmanya)
+  [25.8, 75.72, 12.88, 9.20],
+  [31.3, 75.72, 12.90, 9.15],
+  [32.2, 75.62, 14.12, 7.55],
+  [34.2, 75.62, 14.15, 7.55],
+  // Route 5: Grand zoom out across South India (Hubballi -> Chennai)
+  [35.6, 77.70, 14.10, 7.12],
+  [39.0, 77.85, 14.00, 7.08],
+  // Route 6: South peninsula down to Rameswaram!
+  [40.2, 77.95, 12.15, 6.62],
+  [46.0, 77.85, 12.05, 6.60],
+  [47.0, 76.70, 13.95, 7.22],
+  [48.8, 76.65, 13.98, 7.25],
+  // Route 7: Hubballi <-> Mysuru
+  [49.8, 75.90, 13.82, 7.38],
+  [54.6, 75.90, 13.82, 7.42],
+  // Route 8: Sakleshpur (Hubballi -> Hassan -> Sakleshpur -> Hubballi)
+  [55.3, 75.70, 14.15, 7.60],
+  [57.2, 75.85, 13.10, 8.70],
+  [58.1, 75.94, 12.97, 9.75],
+  [61.6, 75.94, 12.97, 9.72],
+  [62.4, 75.68, 14.15, 7.55],
+  [63.9, 75.68, 14.15, 7.55],
+  // Route 9: Hassan -> Mysuru
+  [64.5, 75.68, 14.15, 7.55],
+  [67.2, 76.34, 12.66, 8.85],
+  [70.8, 76.34, 12.66, 8.85],
+  [71.6, 75.70, 14.10, 7.52],
+  [73.1, 75.70, 14.10, 7.52],
+  // Route 10: Hassan -> Bengaluru -> Hubballi <-> Chennai triangle
+  [74.3, 77.60, 13.85, 7.06],
+  [87.6, 77.65, 13.85, 7.02],
+  // Final Sequence: Epic zoom out to ALL of South India!
+  [90.0, 77.80, 12.35, 6.45],
+  [98.2, 77.80, 12.40, 6.42],
+  // Slow majestic pull-out to full map of India!
+  [101.8, 78.8, 21.8, 4.94],
+  [102.0, 78.8, 21.8, 4.94],
+];
+
+// Global loaded assets
+let geoData = null;
+let routesData = null;
+let basemapMetas = null;
+let basemapImgs = {};
+const canvas = document.getElementById("map");
+const ctx = canvas.getContext("2d");
+
+// Mercator helpers (world coordinates in [0..1] for zoom 0)
+function lonToX(lon) { return (lon + 180.0) / 360.0; }
+function latToY(lat) {
+  const rad = lat * Math.PI / 180.0;
+  return (1.0 - Math.log(Math.tan(rad) + 1.0 / Math.cos(rad)) / Math.PI) / 2.0;
+}
+
+function project(lon, lat, cam) {
+  const scale = 256.0 * Math.pow(2.0, cam.zoom);
+  const cx = lonToX(cam.lon) * scale;
+  const cy = latToY(cam.lat) * scale;
+  return [lonToX(lon) * scale - cx + W * 0.5, latToY(lat) * scale - cy + H * 0.5];
+}
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function easeInOutSine(t) {
+  return -(Math.cos(Math.PI * t) - 1) / 2;
+}
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function getCamera(t) {
+  if (t <= CAM_KEYS[0][0]) return { lon: CAM_KEYS[0][1], lat: CAM_KEYS[0][2], zoom: CAM_KEYS[0][3] };
+  for (let i = 0; i < CAM_KEYS.length - 1; i++) {
+    const a = CAM_KEYS[i], b = CAM_KEYS[i + 1];
+    if (t >= a[0] && t <= b[0]) {
+      const u = (b[0] === a[0]) ? 1 : (t - a[0]) / (b[0] - a[0]);
+      const e = easeInOutCubic(u);
+      return {
+        lon: lerp(a[1], b[1], e),
+        lat: lerp(a[2], b[2], e),
+        zoom: lerp(a[3], b[3], e),
+      };
+    }
+  }
+  const last = CAM_KEYS[CAM_KEYS.length - 1];
+  return { lon: last[1], lat: last[2], zoom: last[3] };
+}
+
+// Get exact oriented route polyline for (from, to)
+function getRouteCoords(from, to) {
+  const k1 = `${from}__${to}`;
+  const k2 = `${to}__${from}`;
+  if (routesData.routes[k1]) return routesData.routes[k1];
+  if (routesData.routes[k2]) return [...routesData.routes[k2]].reverse();
+  const c1 = routesData.cities[from], c2 = routesData.cities[to];
+  return [[c1.lon, c1.lat], [c2.lon, c2.lat]];
+}
+
+// Compute screen-space polyline with smooth normal lane offset (keeps parallel Train/Car/Bus distinct!)
+function buildScreenPath(coords, cam, laneOffsetPx) {
+  const raw = coords.map(p => project(p[0], p[1], cam));
+  if (!laneOffsetPx || raw.length < 2) return raw;
+  const out = [];
+  for (let i = 0; i < raw.length; i++) {
+    const prev = raw[Math.max(0, i - 1)];
+    const next = raw[Math.min(raw.length - 1, i + 1)];
+    const dx = next[0] - prev[0], dy = next[1] - prev[1];
+    const len = Math.hypot(dx, dy) || 1;
+    // Taper offset to 0 right at the destination pins so lines ALWAYS dock cleanly!
+    const frac = i / (raw.length - 1);
+    const taper = Math.sin(Math.PI * frac) ** 0.75;
+    const nx = -dy / len, ny = dx / len;
+    out.push([raw[i][0] + nx * laneOffsetPx * taper, raw[i][1] + ny * laneOffsetPx * taper]);
+  }
+  return out;
+}
+
+// Sample position & tangent angle along a screen-space polyline at progress [0..1]
+function samplePolyline(pts, prog) {
+  if (pts.length === 0) return { x: 0, y: 0, angle: 0, idx: 0, part: [] };
+  if (pts.length === 1) return { x: pts[0][0], y: pts[0][1], angle: 0, idx: 0, part: pts };
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) {
+    cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  }
+  const total = cum[cum.length - 1] || 1;
+  const target = clamp(prog, 0, 1) * total;
+  const part = [pts[0]];
+  let seg = 0;
+  for (let i = 1; i < pts.length; i++) {
+    if (cum[i] < target) {
+      part.push(pts[i]);
+    } else {
+      seg = i - 1;
+      const segLen = (cum[i] - cum[i - 1]) || 1;
+      const u = clamp((target - cum[i - 1]) / segLen, 0, 1);
+      const x = lerp(pts[i - 1][0], pts[i][0], u);
+      const y = lerp(pts[i - 1][1], pts[i][1], u);
+      part.push([x, y]);
+      const p0 = pts[Math.max(0, seg - 1)];
+      const p1 = pts[Math.min(pts.length - 1, seg + 2)];
+      return { x, y, angle: Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), part, total };
+    }
+  }
+  const n = pts.length;
+  return {
+    x: pts[n - 1][0], y: pts[n - 1][1],
+    angle: Math.atan2(pts[n - 1][1] - pts[n - 2][1], pts[n - 1][0] - pts[n - 2][0]),
+    part: pts, total
+  };
+}
+
+// Draw dark graded satellite basemap pyramid seamlessly
+function drawBasemaps(cam) {
+  // Deep ocean base
+  const oceanGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, 100, W * 0.5, H * 0.5, 1280);
+  oceanGrad.addColorStop(0, "#0b1a2e");
+  oceanGrad.addColorStop(1, "#040a14");
+  ctx.fillStyle = oceanGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  for (const meta of basemapMetas) {
+    const img = basemapImgs[meta.name];
+    if (!img) continue;
+    // Fade higher-res layers in smoothly when camera approaches their zoom level
+    let alpha = 1.0;
+    if (meta.z === 6) alpha = clamp((cam.zoom - 4.55) / 0.85, 0, 1);
+    else if (meta.z === 7) alpha = clamp((cam.zoom - 5.95) / 0.75, 0, 1);
+    else if (meta.z === 8) alpha = clamp((cam.zoom - 6.85) / 0.70, 0, 1);
+    else if (meta.z === 9) alpha = clamp((cam.zoom - 8.15) / 0.80, 0, 1);
+    if (alpha <= 0.005) continue;
+
+    const tl = project(meta.west, meta.north, cam);
+    const br = project(meta.east, meta.south, cam);
+    const dw = br[0] - tl[0], dh = br[1] - tl[1];
+    if (tl[0] > W || br[0] < 0 || tl[1] > H || br[1] < 0) continue;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, tl[0], tl[1], dw, dh);
+    ctx.restore();
+  }
+
+  // Subtle dark cinematic glaze so route glow pops cleanly everywhere
+  ctx.fillStyle = "rgba(5, 12, 24, 0.22)";
+  ctx.fillRect(0, 0, W, H);
+}
+
+// Delicate animated cartographic graticule
+function drawGraticule(cam) {
+  const step = cam.zoom < 6.0 ? 5 : cam.zoom < 8.0 ? 2 : 1;
+  ctx.save();
+  ctx.strokeStyle = "rgba(125, 211, 252, 0.055)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let lon = 55; lon <= 105; lon += step) {
+    const p0 = project(lon, 0, cam), p1 = project(lon, 40, cam);
+    ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+  }
+  for (let lat = 5; lat <= 40; lat += step) {
+    const p0 = project(55, lat, cam), p1 = project(105, lat, cam);
+    ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+// Draw India borders, dim outside India subtly on wide shots, highlight South India states
+function drawBoundaries(cam, t) {
+  const indiaEmphasis = clamp(1.0 - (cam.zoom - 5.2) / 1.4, 0, 1);
+
+  // Build path for all India polygons once
+  function tracePolyList(polys) {
+    for (const ring of polys) {
+      if (ring.length < 3) continue;
+      const p0 = project(ring[0][0], ring[0][1], cam);
+      ctx.moveTo(p0[0], p0[1]);
+      for (let i = 1; i < ring.length; i++) {
+        const pi = project(ring[i][0], ring[i][1], cam);
+        ctx.lineTo(pi[0], pi[1]);
+      }
+      ctx.closePath();
+    }
+  }
+
+  // Softly darken landmass outside India on Opening & Finale wide shots
+  if (indiaEmphasis > 0.02) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-50, -50, W + 100, H + 100);
+    for (const st of geoData.states) {
+      tracePolyList(st.polys);
+    }
+    ctx.fillStyle = `rgba(3, 8, 18, ${0.48 * indiaEmphasis})`;
+    ctx.fill("evenodd");
+    ctx.restore();
+  }
+
+  // Subtle state fill tint on Karnataka & Tamil Nadu when zoomed in
+  const focusSouth = clamp((cam.zoom - 5.8) / 1.2, 0, 1);
+  if (focusSouth > 0.02) {
+    for (const st of geoData.states) {
+      if (st.name === "Karnataka" || st.name === "Tamil Nadu") {
+        ctx.save();
+        ctx.beginPath();
+        tracePolyList(st.polys);
+        ctx.fillStyle = st.name === "Karnataka"
+          ? `rgba(56, 189, 248, ${0.045 * focusSouth})`
+          : `rgba(251, 113, 133, ${0.038 * focusSouth})`;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+
+  // State border lines
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  for (const st of geoData.states) {
+    const isKTN = (st.name === "Karnataka" || st.name === "Tamil Nadu");
+    ctx.beginPath();
+    tracePolyList(st.polys);
+    if (isKTN && focusSouth > 0.05) {
+      ctx.strokeStyle = `rgba(148, 210, 255, ${0.28 + 0.14 * focusSouth})`;
+      ctx.lineWidth = 1.45;
+    } else if (st.isSouth) {
+      ctx.strokeStyle = "rgba(148, 197, 255, 0.19)";
+      ctx.lineWidth = 1.0;
+    } else {
+      ctx.strokeStyle = `rgba(148, 197, 255, ${0.14 + 0.12 * indiaEmphasis})`;
+      ctx.lineWidth = 0.9;
+    }
+    ctx.stroke();
+  }
+
+  // Sri Lanka crisp subtle border
+  if (geoData.sriLanka && geoData.sriLanka.length) {
+    ctx.beginPath();
+    tracePolyList(geoData.sriLanka);
+    ctx.strokeStyle = "rgba(148, 197, 255, 0.22)";
+    ctx.lineWidth = 1.0;
+    ctx.stroke();
+  }
+
+  // Luminous subtle halo around India on wide shots
+  if (indiaEmphasis > 0.05) {
+    ctx.shadowColor = "rgba(56, 189, 248, 0.7)";
+    ctx.shadowBlur = 14 * indiaEmphasis;
+    ctx.strokeStyle = `rgba(125, 211, 252, ${0.32 * indiaEmphasis})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (const st of geoData.states) {
+      tracePolyList(st.polys);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Draw subtle orientation city labels (Mumbai, Hyderabad, Goa, Kochi, etc.)
+function drawContextCities(cam, t) {
+  const titleFade = clamp((t - 4.6) / 0.8, 0, 1) * clamp((94.6 - t) / 0.7, 0, 1);
+  if (titleFade <= 0.01) return;
+  ctx.save();
+  ctx.font = "500 12px 'Plus Jakarta Sans', sans-serif";
+  ctx.textBaseline = "middle";
+  for (const c of CONTEXT_CITIES) {
+    if (cam.zoom < c.minZ || cam.zoom > c.maxZ) continue;
+    const fadeIn = clamp((cam.zoom - c.minZ) / 0.5, 0, 1);
+    const fadeOut = clamp((c.maxZ - cam.zoom) / 0.5, 0, 1);
+    const a = fadeIn * fadeOut * 0.42 * titleFade;
+    if (a < 0.02) continue;
+    const [x, y] = project(c.lon, c.lat, cam);
+    if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = "#cbd5e1";
+    ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+    const al = c.align || "left";
+    ctx.textAlign = al;
+    ctx.fillText(c.name.toUpperCase(), al === "right" ? x - 7 : x + 7, y + 0.5);
+  }
+  ctx.restore();
+}
+
+// Draw a styled glowing route line from a polyline array
+function strokeRoutePath(pts, mode, alpha, widthMul, isActive, t) {
+  if (pts.length < 2 || alpha <= 0.01) return;
+  const st = MODE_STYLE[mode];
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+
+  // Outer luminous glow pass
+  ctx.globalAlpha = alpha * (isActive ? 0.52 : 0.28);
+  ctx.strokeStyle = st.glow;
+  ctx.lineWidth = (isActive ? 11.5 : 6.0) * widthMul;
+  ctx.shadowColor = st.glow;
+  ctx.shadowBlur = isActive ? 22 : 10;
+  ctx.stroke();
+
+  // Main crisp color body
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = st.color;
+  ctx.lineWidth = (isActive ? 4.2 : 2.2) * widthMul;
+
+  if (mode === "train") {
+    // Sleek animated dashed rail styling
+    ctx.setLineDash(isActive ? [14, 7] : [8, 5]);
+    ctx.lineDashOffset = isActive ? -t * 68 : 0;
+  } else if (mode === "bus") {
+    ctx.setLineDash(isActive ? [18, 6] : [10, 4]);
+    ctx.lineDashOffset = isActive ? -t * 54 : 0;
+  } else {
+    ctx.setLineDash([]);
+  }
+  ctx.stroke();
+
+  // Crisp bright inner core on active routes
+  if (isActive) {
+    ctx.setLineDash([]);
+    ctx.globalAlpha = alpha * 0.85;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.45 * widthMul;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Crisp top-down vector vehicle icon inside a glowing MapAnim beacon
+function drawVehicleIcon(x, y, angle, mode, t) {
+  const st = MODE_STYLE[mode];
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Subtle radar halo pulsing around vehicle
+  const pulse = 1.0 + 0.18 * Math.sin(t * 9.0);
+  ctx.beginPath();
+  ctx.arc(0, 0, 26 * pulse, 0, Math.PI * 2);
+  ctx.fillStyle = st.glow;
+  ctx.globalAlpha = 0.22;
+  ctx.fill();
+
+  // Soft directional headlight beam along travel tangent
+  ctx.save();
+  ctx.rotate(angle);
+  const beam = ctx.createLinearGradient(14, 0, 62, 0);
+  beam.addColorStop(0, st.color);
+  beam.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.globalAlpha = 0.30;
+  ctx.fillStyle = beam;
+  ctx.beginPath();
+  ctx.moveTo(10, -4);
+  ctx.lineTo(62, -18);
+  ctx.lineTo(62, 18);
+  ctx.lineTo(10, 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // Crisp beacon disc
+  ctx.globalAlpha = 1.0;
+  ctx.shadowColor = st.glow;
+  ctx.shadowBlur = 20;
+  ctx.fillStyle = "#07101f";
+  ctx.strokeStyle = st.color;
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 20, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Draw crisp upright vehicle silhouette inside beacon (always 100% readable!)
+  ctx.fillStyle = st.color;
+  ctx.save();
+  ctx.scale(0.95, 0.95);
+  if (mode === "car") {
+    // Sleek car silhouette
+    ctx.beginPath();
+    ctx.roundRect(-11, -2, 22, 8, 2.5);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-7.5, -2); ctx.lineTo(-4.5, -7.5); ctx.lineTo(4.5, -7.5); ctx.lineTo(7.5, -2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#07101f";
+    ctx.beginPath(); ctx.arc(-6.5, 6.2, 2.7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(6.5, 6.2, 2.7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(-6.5, 6.2, 1.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(6.5, 6.2, 1.3, 0, Math.PI * 2); ctx.fill();
+  } else if (mode === "train") {
+    // Sleek modern locomotive front
+    ctx.beginPath();
+    ctx.roundRect(-8.5, -10.5, 17, 18.5, 4);
+    ctx.fill();
+    ctx.fillStyle = "#07101f";
+    ctx.beginPath(); ctx.roundRect(-5.8, -7, 11.6, 5.2, 1.5); ctx.fill();
+    ctx.beginPath(); ctx.arc(-4, 4, 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(4, 4, 1.8, 0, Math.PI * 2); ctx.fill();
+    // Rails beneath
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(-5, 8.5); ctx.lineTo(-8, 12);
+    ctx.moveTo(5, 8.5); ctx.lineTo(8, 12);
+    ctx.stroke();
+  } else {
+    // Sleek touring coach bus
+    ctx.beginPath();
+    ctx.roundRect(-10.5, -9, 21, 16, 3);
+    ctx.fill();
+    ctx.fillStyle = "#07101f";
+    ctx.beginPath(); ctx.roundRect(-8, -6.2, 16, 6, 1.2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-5.5, 3.8, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(5.5, 3.8, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = st.color;
+    ctx.fillRect(-7.5, 7, 3, 2.8);
+    ctx.fillRect(4.5, 7, 3, 2.8);
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
+// Draw small floating distance badge cleanly beside the leg midpoint (never under vehicle icon!)
+function drawDistanceBadge(pts, leg, alpha, vehiclePt) {
+  if (pts.length < 2 || alpha <= 0.02) return;
+  const mid = samplePolyline(pts, 0.48);
+  // Push perpendicular to travel direction so badge never collides with vehicle or route line
+  let nx = -Math.sin(mid.angle), ny = Math.cos(mid.angle);
+  if (ny > 0.25) { nx = -nx; ny = -ny; } // prefer upward side
+  const bx = mid.x + nx * 38;
+  const by = mid.y + ny * 34;
+  // Fade extra softly if vehicle happens to pass right underneath
+  let clear = 1.0;
+  if (vehiclePt) {
+    const d = Math.hypot(bx - vehiclePt.x, by - vehiclePt.y);
+    clear = clamp((d - 34) / 26, 0.0, 1.0);
+  }
+  const finalA = alpha * clear;
+  if (finalA <= 0.02) return;
+  const st = MODE_STYLE[leg.mode];
+  const txt = `${leg.km} km`;
+  ctx.save();
+  ctx.globalAlpha = finalA;
+  ctx.font = "600 13px 'JetBrains Mono', monospace";
+  const tw = ctx.measureText(txt).width;
+  const bw = tw + 18, bh = 24;
+  ctx.translate(bx, by);
+  ctx.fillStyle = "rgba(6, 13, 26, 0.90)";
+  ctx.strokeStyle = st.color;
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 999);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#f8fafc";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(txt, 0, 0.5);
+  ctx.restore();
+}
+
+// Draw glowing destination pins & crisp collision-avoided city names
+function drawPins(cam, t, visitedSet, activeCities, isFinale) {
+  const isWide = cam.zoom < 7.8;
+  const offsets = isWide ? LABEL_OFFSETS_WIDE : LABEL_OFFSETS;
+
+  for (const name of DEST_ORDER) {
+    const city = routesData.cities[name];
+    const [x, y] = project(city.lon, city.lat, cam);
+    if (x < -80 || x > W + 80 || y < -80 || y > H + 80) continue;
+
+    const visited = visitedSet.has(name) || isFinale;
+    const active = activeCities.has(name);
+    const showLabel = visited || (t > 2.2 && (name === "Hubballi" || name === "Bengaluru" || name === "Chennai" || name === "Rameswaram"));
+    if (!showLabel && cam.zoom < 8.4) continue;
+
+    const pinColor = active ? "#fbbf24" : (visited ? "#38bdf8" : "rgba(148,197,255,0.65)");
+    const isMajor = (name === "Hubballi" || name === "Bengaluru" || name === "Chennai" || name === "Rameswaram" || name === "Mysuru" || name === "Hassan");
+
+    ctx.save();
+    // Radar pulse on active or finale pins
+    if (active || isFinale) {
+      const phase = ((t * 1.15) + (DEST_ORDER.indexOf(name) * 0.17)) % 1.0;
+      const r = 7 + phase * (active ? 26 : 18);
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.strokeStyle = active ? "#fbbf24" : "#38bdf8";
+      ctx.lineWidth = 2.0;
+      ctx.globalAlpha = (1.0 - phase) * (active ? 0.72 : 0.42);
+      ctx.stroke();
+    }
+
+    // Outer glow & pin body
+    ctx.globalAlpha = visited ? 1.0 : 0.65;
+    ctx.shadowColor = pinColor;
+    ctx.shadowBlur = active ? 18 : (visited ? 12 : 6);
+    ctx.fillStyle = "#061020";
+    ctx.strokeStyle = pinColor;
+    ctx.lineWidth = active ? 3.0 : 2.2;
+    const rad = active ? 7.5 : (isMajor ? 6.0 : 4.8);
+    ctx.beginPath();
+    ctx.arc(x, y, rad, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Bright center core
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(x, y, rad * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp city label (skip cluttered micro-labels during full-India zoom & fade behind centered 2026 hero card!)
+    const heroCardDim = 1.0 - Math.min(clamp((t - 94.0) / 0.65, 0, 1), clamp((99.8 - t) / 0.9, 0, 1));
+    const showText = cam.zoom >= 5.75 || isMajor;
+    if (showText && heroCardDim > 0.03 && (visited || isFinale || cam.zoom >= 8.2)) {
+      const off = offsets[name] || [14, -8, "left", false];
+      const dx = off[0], dy = off[1], align = off[2], leader = Boolean(off[3]);
+      let fsize = active ? 19 : (isMajor ? 16 : 13.5);
+      if (isWide && !isMajor && isFinale) fsize = 12.5;
+      ctx.font = `${active ? 800 : 700} ${fsize}px 'Montserrat', 'Plus Jakarta Sans', sans-serif`;
+      ctx.textAlign = align;
+      ctx.textBaseline = "middle";
+
+      // Hide clustered labels when zoomed out to full India so Bengaluru never touches Chennai
+      if (cam.zoom < 5.6 && !["Hubballi", "Chennai", "Rameswaram"].includes(name)) {
+        ctx.restore();
+        continue;
+      }
+
+      ctx.globalAlpha = (visited ? 1.0 : 0.65) * heroCardDim;
+      // Subtle thin leader line for nudged Western Ghats labels on wide shots
+      if (leader && isWide && isFinale || (leader && isWide && visited && name === "Sakleshpur")) {
+        ctx.save();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.55)";
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        const lx = align === "right" ? x + dx + 4 : (align === "left" ? x + dx - 4 : x + dx);
+        const ly = align === "center" ? y + dy - 9 : y + dy;
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Soft dark pill halo behind text for razor-sharp contrast on satellite terrain
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = "rgba(4, 10, 22, 0.92)";
+      ctx.lineJoin = "round";
+      ctx.strokeText(name, x + dx, y + dy);
+      ctx.fillStyle = active ? "#fef3c7" : "#f8fafc";
+      ctx.fillText(name, x + dx, y + dy);
+    }
+    ctx.restore();
+  }
+}
+
+// Compute unique major corridors for simultaneous Final Sequence illumination
+const FINALE_CORRIDORS = (() => {
+  const seen = new Set();
+  const out = [];
+  for (const leg of ALL_LEGS) {
+    const a = leg.from < leg.to ? leg.from : leg.to;
+    const b = leg.from < leg.to ? leg.to : leg.from;
+    const key = `${a}__${b}__${leg.mode}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(leg);
+    }
+  }
+  return out;
+})();
+
+// UI element references
+const elOpen = document.getElementById("opening-card");
+const elChapter = document.getElementById("chapter-card");
+const elChKicker = document.getElementById("ch-kicker");
+const elChTitle = document.getElementById("ch-title");
+const elChBar = document.getElementById("ch-bar");
+const elStats = document.getElementById("stats-card");
+const elStKm = document.getElementById("st-km");
+const elPill = document.getElementById("leg-pill");
+const elLpFrom = document.getElementById("lp-from");
+const elLpTo = document.getElementById("lp-to");
+const elLpDist = document.getElementById("lp-dist");
+const elLpMode = document.getElementById("lp-mode");
+const elRibbon = document.getElementById("dest-ribbon");
+const elFinale = document.getElementById("finale-card");
+const elFade = document.getElementById("fade-black");
+
+// Populate destinations ribbon once
+document.getElementById("dr-list").innerHTML = DEST_ORDER.join(`<span class="dr-dot">•</span>`);
+document.getElementById("fin-km").textContent = totalKmAll.toLocaleString("en-US");
+
+function updateOverlays(t, activeLeg, activeChapter, cumulativeKm) {
+  // Opening Title (0.0 – 5.2s)
+  let openA = 0;
+  if (t >= 0.25 && t <= 5.2) {
+    const fi = clamp((t - 0.25) / 0.9, 0, 1);
+    const fo = clamp((5.2 - t) / 0.9, 0, 1);
+    openA = easeInOutSine(Math.min(fi, fo));
+  }
+  elOpen.style.opacity = openA.toFixed(3);
+  const openScale = lerp(0.95, 1.03, clamp(t / 5.2, 0, 1));
+  elOpen.style.transform = `scale(${openScale.toFixed(4)})`;
+
+  // Top-left Chapter Badge & Top-right Odometer (6.0 – 88.2s)
+  const hudIn = clamp((t - 5.9) / 0.6, 0, 1);
+  const hudOut = clamp((88.5 - t) / 0.7, 0, 1);
+  const hudA = Math.min(hudIn, hudOut);
+  elStats.style.opacity = hudA.toFixed(3);
+  elStKm.textContent = `${Math.round(cumulativeKm).toLocaleString("en-US")} km`;
+
+  if (activeChapter && hudA > 0.01) {
+    const cf = Math.min(clamp((t - activeChapter.tStart) / 0.35, 0, 1), clamp((activeChapter.tEnd - t) / 0.35, 0, 1));
+    elChapter.style.opacity = (hudA * cf).toFixed(3);
+    elChapter.style.transform = `translateY(${lerp(-8, 0, easeInOutCubic(cf)).toFixed(2)}px)`;
+    elChKicker.textContent = `${activeChapter.kicker} • ${activeChapter.legs.length} ${activeChapter.legs.length === 1 ? "JOURNEY" : "JOURNEYS"}`;
+    elChTitle.textContent = activeChapter.title;
+    const modeColor = activeLeg ? MODE_STYLE[activeLeg.mode].color : "#38bdf8";
+    elChBar.style.background = `linear-gradient(180deg, ${modeColor}, #7dd3fc)`;
+  } else {
+    elChapter.style.opacity = "0";
+  }
+
+  // Active Leg Bottom Callout Pill
+  if (activeLeg && t < 88.0) {
+    const lf = Math.min(clamp((t - activeLeg.t0) / 0.22, 0, 1), clamp((activeLeg.t1 + 0.16 - t) / 0.22, 0, 1));
+    elPill.style.opacity = lf.toFixed(3);
+    elPill.style.transform = `translateX(-50%) translateY(${lerp(12, 0, easeInOutCubic(lf)).toFixed(2)}px)`;
+    elLpFrom.textContent = activeLeg.from;
+    elLpTo.textContent = activeLeg.to;
+    elLpDist.textContent = `${activeLeg.km} km`;
+    const ms = MODE_STYLE[activeLeg.mode];
+    elLpMode.innerHTML = `${ms.svg}<span>${ms.label}</span>`;
+    elLpMode.style.color = ms.color;
+    elLpMode.style.background = ms.bg;
+    elLpMode.style.border = `1px solid ${ms.border}`;
+  } else {
+    elPill.style.opacity = "0";
+  }
+
+  // Final Destinations Ribbon (89.5 – 94.6s)
+  let ribA = 0;
+  if (t >= 89.4 && t <= 94.8) {
+    ribA = Math.min(clamp((t - 89.4) / 0.6, 0, 1), clamp((94.8 - t) / 0.6, 0, 1));
+  }
+  elRibbon.style.opacity = ribA.toFixed(3);
+  elRibbon.style.transform = `translateX(-50%) translateY(${lerp(16, 0, easeInOutCubic(ribA)).toFixed(2)}px)`;
+
+  // Finale Hero Card (94.5 – 99.6s)
+  let finA = 0;
+  if (t >= 94.4 && t <= 100.0) {
+    finA = Math.min(clamp((t - 94.4) / 0.85, 0, 1), clamp((100.0 - t) / 1.1, 0, 1));
+  }
+  elFinale.style.opacity = finA.toFixed(3);
+  const finScale = lerp(0.95, 1.03, clamp((t - 94.4) / 5.6, 0, 1));
+  elFinale.style.transform = `scale(${finScale.toFixed(4)})`;
+
+  // Very subtle fade to black at end (101.0 – 102.0s)
+  elFade.style.opacity = easeInOutSine(clamp((t - 101.0) / 1.0, 0, 1)).toFixed(3);
+}
+
+// Main deterministic render frame function
+window.setTime = function(t) {
+  t = clamp(t, 0, DURATION);
+  const cam = getCamera(t);
+
+  drawBasemaps(cam);
+  drawGraticule(cam);
+  drawBoundaries(cam, t);
+  drawContextCities(cam, t);
+
+  const visitedSet = new Set();
+  const activeCities = new Set();
+  let activeLeg = null;
+  let activeChapter = null;
+  let cumulativeKm = 0;
+
+  const isFinalePhase = t >= 88.2;
+
+  for (const ch of CHAPTERS) {
+    if (t >= ch.tStart && t <= ch.tEnd) activeChapter = ch;
+  }
+
+  // Scale parallel lane offsets smoothly with zoom so lines never overlap or spread too far
+  const laneScale = clamp((cam.zoom - 5.2) / 3.0, 0.45, 1.25);
+
+  if (!isFinalePhase) {
+    // 1. Draw completed history trails first (clean luminous travel web)
+    for (const leg of ALL_LEGS) {
+      if (t > leg.t1) {
+        cumulativeKm += leg.km;
+        visitedSet.add(leg.from);
+        visitedSet.add(leg.to);
+        const coords = getRouteCoords(leg.from, leg.to);
+        const pts = buildScreenPath(coords, cam, leg.lane * 5.2 * laneScale);
+        // Routes within the current active chapter stay brighter than older chapters
+        const inCurr = activeChapter && leg.chapter.id === activeChapter.id;
+        strokeRoutePath(pts, leg.mode, inCurr ? 0.56 : 0.24, inCurr ? 1.0 : 0.85, false, t);
+      } else if (t >= leg.t0 && t <= leg.t1) {
+        activeLeg = leg;
+        const rawP = clamp((t - leg.t0) / (leg.t1 - leg.t0), 0, 1);
+        const p = easeInOutCubic(rawP);
+        cumulativeKm += leg.km * p;
+        visitedSet.add(leg.from);
+        activeCities.add(leg.from);
+        activeCities.add(leg.to);
+      } else if (t >= leg.t0 - 0.18 && t < leg.t0) {
+        // Hold brief leg preview right at departure pin
+        visitedSet.add(leg.from);
+        activeCities.add(leg.from);
+      }
+    }
+
+    // 2. Draw active animated route & moving vehicle icon on top!
+    if (activeLeg) {
+      const rawP = clamp((t - activeLeg.t0) / (activeLeg.t1 - activeLeg.t0), 0, 1);
+      const p = easeInOutCubic(rawP);
+      const coords = getRouteCoords(activeLeg.from, activeLeg.to);
+      const pts = buildScreenPath(coords, cam, activeLeg.lane * 5.2 * laneScale);
+      // Ghost track preview so viewer anticipates the route cleanly
+      strokeRoutePath(pts, activeLeg.mode, 0.16, 0.85, false, t);
+      const samp = samplePolyline(pts, p);
+      strokeRoutePath(samp.part, activeLeg.mode, 0.98, 1.05, true, t);
+      // Distance badge briefly rises clearly beside route midpoint
+      const dbA = Math.min(clamp((rawP - 0.14) / 0.18, 0, 1), clamp((1.0 - rawP) / 0.18 + 0.65, 0, 1));
+      drawDistanceBadge(pts, activeLeg, dbA, samp);
+      drawVehicleIcon(samp.x, samp.y, samp.angle, activeLeg.mode, t);
+    }
+  } else {
+    // FINAL SEQUENCE: Replay & illuminate ALL major routes simultaneously!
+    cumulativeKm = totalKmAll;
+    DEST_ORDER.forEach(d => visitedSet.add(d));
+    const illuminate = clamp((t - 89.2) / 2.2, 0, 1);
+    const outFade = 1.0 - 0.45 * clamp((t - 94.6) / 1.4, 0, 1);
+
+    for (let i = 0; i < FINALE_CORRIDORS.length; i++) {
+      const leg = FINALE_CORRIDORS[i];
+      const coords = getRouteCoords(leg.from, leg.to);
+      const offsetMul = leg.mode === "car" ? -4.5 : (leg.mode === "train" ? 0 : 4.5);
+      const pts = buildScreenPath(coords, cam, offsetMul * laneScale);
+      const wave = 0.72 + 0.28 * Math.sin(t * 2.8 + i * 0.7);
+      strokeRoutePath(pts, leg.mode, illuminate * outFade * wave, 0.92, true, t);
+
+      // Luminous energy comet racing along each corridor!
+      if (t >= 89.5 && t <= 99.5) {
+        const prog = ((t * 0.42) + (i * 0.13)) % 1.0;
+        const s = samplePolyline(pts, prog);
+        const st = MODE_STYLE[leg.mode];
+        ctx.save();
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = st.glow;
+        ctx.shadowBlur = 16;
+        ctx.globalAlpha = outFade * illuminate;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+
+  // Slight backdrop dim behind Finale Hero Card so typography reads effortlessly
+  if (t >= 94.2 && t <= 99.8) {
+    const dimA = Math.min(clamp((t - 94.2) / 0.8, 0, 1), clamp((99.8 - t) / 1.1, 0, 1));
+    ctx.fillStyle = `rgba(4, 10, 22, ${0.42 * dimA})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Draw pins crisp above all route lines!
+  drawPins(cam, t, visitedSet, activeCities, isFinalePhase);
+
+  // Sync crisp DOM overlays
+  updateOverlays(t, activeLeg, activeChapter, cumulativeKm);
+};
+
+// Load all assets before declaring ready
+async function init() {
+  const [geoResp, routeResp, metaResp] = await Promise.all([
+    fetch("/assets/india_geo.json"),
+    fetch("/assets/routes.json"),
+    fetch("/assets/basemaps.json"),
+  ]);
+  geoData = await geoResp.json();
+  routesData = await routeResp.json();
+  basemapMetas = await metaResp.json();
+
+  // Feather borders of zoom>=6 layers once on load so zoom transitions are 100% seamless!
+  function featherImage(img, px) {
+    const oc = document.createElement("canvas");
+    oc.width = img.naturalWidth;
+    oc.height = img.naturalHeight;
+    const ox = oc.getContext("2d");
+    ox.drawImage(img, 0, 0);
+    const w = oc.width, h = oc.height;
+    ox.globalCompositeOperation = "destination-in";
+    // Horizontal feather
+    const gh = ox.createLinearGradient(0, 0, w, 0);
+    const fh = clamp(px / w, 0.01, 0.25);
+    gh.addColorStop(0, "rgba(0,0,0,0)");
+    gh.addColorStop(fh, "rgba(0,0,0,1)");
+    gh.addColorStop(1 - fh, "rgba(0,0,0,1)");
+    gh.addColorStop(1, "rgba(0,0,0,0)");
+    ox.fillStyle = gh;
+    ox.fillRect(0, 0, w, h);
+    // Vertical feather
+    const gv = ox.createLinearGradient(0, 0, 0, h);
+    const fv = clamp(px / h, 0.01, 0.25);
+    gv.addColorStop(0, "rgba(0,0,0,0)");
+    gv.addColorStop(fv, "rgba(0,0,0,1)");
+    gv.addColorStop(1 - fv, "rgba(0,0,0,1)");
+    gv.addColorStop(1, "rgba(0,0,0,0)");
+    ox.fillStyle = gv;
+    ox.fillRect(0, 0, w, h);
+    ox.globalCompositeOperation = "source-over";
+    return oc;
+  }
+
+  await Promise.all(basemapMetas.map(m => new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      basemapImgs[m.name] = (m.z >= 6) ? featherImage(img, 140) : img;
+      res();
+    };
+    img.onerror = rej;
+    img.src = `/assets/${m.file}`;
+  })));
+
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+
+  window.setTime(0.0);
+  window.__READY__ = true;
+}
+
+init().catch(err => {
+  console.error("INIT ERROR:", err);
+  window.__INIT_ERROR__ = String(err);
+});
+</script>
+</body>
+</html>
