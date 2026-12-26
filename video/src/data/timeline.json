@@ -1,0 +1,1963 @@
+{
+  "durationSec": 238.296,
+  "fps": 30,
+  "totalFrames": 7149,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "रहस्य",
+      "start": 0.0,
+      "end": 35.5
+    },
+    {
+      "number": 2,
+      "title": "बचपन और सूर्य",
+      "start": 35.5,
+      "end": 73.2
+    },
+    {
+      "number": 3,
+      "title": "समुद्र लांघना",
+      "start": 73.2,
+      "end": 96.8
+    },
+    {
+      "number": 4,
+      "title": "सीता का आशीर्वाद",
+      "start": 96.8,
+      "end": 136.6
+    },
+    {
+      "number": 5,
+      "title": "भीम और पूँछ",
+      "start": 136.6,
+      "end": 173.1
+    },
+    {
+      "number": 6,
+      "title": "प्रमाण और संदेश",
+      "start": 173.1,
+      "end": 238.296
+    }
+  ],
+  "curiosityBreak": {
+    "start": 116.7,
+    "end": 120.7
+  },
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 2.0,
+      "chapter": 1,
+      "scene": "mystery_hanuman",
+      "camera": "zoom_in",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Opening question: Is Hanuman still alive?"
+    },
+    {
+      "id": 2,
+      "start": 2.0,
+      "end": 4.0,
+      "chapter": 1,
+      "scene": "mystery_hanuman",
+      "camera": "pan_right",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Opening question: Is Hanuman still alive?"
+    },
+    {
+      "id": 3,
+      "start": 4.0,
+      "end": 6.0,
+      "chapter": 1,
+      "scene": "mystery_mountains_dawn",
+      "camera": "zoom_out",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Midnight quiet Himalayan snowy valley"
+    },
+    {
+      "id": 4,
+      "start": 6.0,
+      "end": 8.0,
+      "chapter": 1,
+      "scene": "mystery_mountains_dawn",
+      "camera": "tilt_up",
+      "mood": "storm",
+      "flipX": true,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Midnight quiet Himalayan snowy valley"
+    },
+    {
+      "id": 5,
+      "start": 8.0,
+      "end": 10.0,
+      "chapter": 1,
+      "scene": "mystery_mountains_dawn",
+      "camera": "push_left",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Midnight quiet Himalayan snowy valley"
+    },
+    {
+      "id": 6,
+      "start": 10.0,
+      "end": 12.0,
+      "chapter": 1,
+      "scene": "mystery_mountains_dawn",
+      "camera": "pan_left",
+      "mood": "storm",
+      "flipX": true,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Midnight quiet Himalayan snowy valley"
+    },
+    {
+      "id": 7,
+      "start": 12.0,
+      "end": 14.0,
+      "chapter": 1,
+      "scene": "mystery_eye_cosmic",
+      "camera": "push_right",
+      "mood": "dark",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Distant chanting: Ram... Ram... Ram..."
+    },
+    {
+      "id": 8,
+      "start": 14.0,
+      "end": 16.0,
+      "chapter": 1,
+      "scene": "mystery_eye_cosmic",
+      "camera": "tilt_down",
+      "mood": "dark",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Distant chanting: Ram... Ram... Ram..."
+    },
+    {
+      "id": 9,
+      "start": 16.0,
+      "end": 18.0,
+      "chapter": 1,
+      "scene": "mystery_eye_cosmic",
+      "camera": "zoom_in",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Distant chanting: Ram... Ram... Ram..."
+    },
+    {
+      "id": 10,
+      "start": 18.0,
+      "end": 20.0,
+      "chapter": 1,
+      "scene": "mystery_eye_cosmic",
+      "camera": "pan_right",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Distant chanting: Ram... Ram... Ram..."
+    },
+    {
+      "id": 11,
+      "start": 20.0,
+      "end": 22.0,
+      "chapter": 1,
+      "scene": "mystery_hanuman",
+      "camera": "zoom_out",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Millions of devotees believe the chant echoes"
+    },
+    {
+      "id": 12,
+      "start": 22.0,
+      "end": 24.0,
+      "chapter": 1,
+      "scene": "mystery_hanuman",
+      "camera": "tilt_up",
+      "mood": "temple",
+      "flipX": true,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Millions of devotees believe the chant echoes"
+    },
+    {
+      "id": 13,
+      "start": 24.0,
+      "end": 26.0,
+      "chapter": 1,
+      "scene": "mystery_hanuman",
+      "camera": "push_left",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Millions of devotees believe the chant echoes"
+    },
+    {
+      "id": 14,
+      "start": 26.0,
+      "end": 28.0,
+      "chapter": 1,
+      "scene": "footprint_scroll_proof",
+      "camera": "pan_left",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Scriptures, beliefs, and proof"
+    },
+    {
+      "id": 15,
+      "start": 28.0,
+      "end": 30.0,
+      "chapter": 1,
+      "scene": "mystery_mountains_dawn",
+      "camera": "push_right",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Scriptures, beliefs, and proof"
+    },
+    {
+      "id": 16,
+      "start": 30.0,
+      "end": 32.0,
+      "chapter": 1,
+      "scene": "mystery_hanuman",
+      "camera": "tilt_down",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Scriptures, beliefs, and proof"
+    },
+    {
+      "id": 17,
+      "start": 32.0,
+      "end": 34.0,
+      "chapter": 1,
+      "scene": "mystery_eye_cosmic",
+      "camera": "zoom_in",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Scriptures, beliefs, and proof"
+    },
+    {
+      "id": 18,
+      "start": 34.0,
+      "end": 36.0,
+      "chapter": 1,
+      "scene": "footprint_scroll_proof",
+      "camera": "pan_right",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Scriptures, beliefs, and proof"
+    },
+    {
+      "id": 19,
+      "start": 36.0,
+      "end": 38.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_sun_leap",
+      "camera": "zoom_out",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Young Hanuman sees the rising sun"
+    },
+    {
+      "id": 20,
+      "start": 38.0,
+      "end": 40.0,
+      "chapter": 2,
+      "scene": "mystery_mountains_dawn",
+      "camera": "tilt_up",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Young Hanuman sees the rising sun"
+    },
+    {
+      "id": 21,
+      "start": 40.0,
+      "end": 42.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_sun_leap",
+      "camera": "push_left",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Young Hanuman sees the rising sun"
+    },
+    {
+      "id": 22,
+      "start": 42.0,
+      "end": 44.0,
+      "chapter": 2,
+      "scene": "mystery_mountains_dawn",
+      "camera": "pan_left",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Young Hanuman sees the rising sun"
+    },
+    {
+      "id": 23,
+      "start": 44.0,
+      "end": 46.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_sun_close",
+      "camera": "push_right",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Reaches up thinking sun is a ripe fruit"
+    },
+    {
+      "id": 24,
+      "start": 46.0,
+      "end": 48.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_sun_leap",
+      "camera": "tilt_down",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Reaches up thinking sun is a ripe fruit"
+    },
+    {
+      "id": 25,
+      "start": 48.0,
+      "end": 50.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_sun_close",
+      "camera": "zoom_in",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Reaches up thinking sun is a ripe fruit"
+    },
+    {
+      "id": 26,
+      "start": 50.0,
+      "end": 52.0,
+      "chapter": 2,
+      "scene": "indra_vajra_storm",
+      "camera": "pan_right",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": true,
+      "bellRing": 0.0,
+      "desc": "Devas panic; Indra hurls the Vajra!"
+    },
+    {
+      "id": 27,
+      "start": 52.0,
+      "end": 54.0,
+      "chapter": 2,
+      "scene": "indra_vajra_storm",
+      "camera": "zoom_out",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": true,
+      "bellRing": 0.0,
+      "desc": "Devas panic; Indra hurls the Vajra!"
+    },
+    {
+      "id": 28,
+      "start": 54.0,
+      "end": 56.0,
+      "chapter": 2,
+      "scene": "indra_vajra_storm",
+      "camera": "tilt_up",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": true,
+      "bellRing": 0.0,
+      "desc": "Devas panic; Indra hurls the Vajra!"
+    },
+    {
+      "id": 29,
+      "start": 56.0,
+      "end": 58.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_sun_close",
+      "camera": "push_left",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Hit on chin (Hanu) -> named Hanuman"
+    },
+    {
+      "id": 30,
+      "start": 58.0,
+      "end": 60.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_sun_close",
+      "camera": "pan_left",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Hit on chin (Hanu) -> named Hanuman"
+    },
+    {
+      "id": 31,
+      "start": 60.0,
+      "end": 62.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_sun_close",
+      "camera": "push_right",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Hit on chin (Hanu) -> named Hanuman"
+    },
+    {
+      "id": 32,
+      "start": 62.0,
+      "end": 64.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_fall_vayu",
+      "camera": "tilt_down",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Angry Vayu stops wind, shelters child"
+    },
+    {
+      "id": 33,
+      "start": 64.0,
+      "end": 66.0,
+      "chapter": 2,
+      "scene": "bal_hanuman_fall_vayu",
+      "camera": "zoom_in",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Angry Vayu stops wind, shelters child"
+    },
+    {
+      "id": 34,
+      "start": 66.0,
+      "end": 68.0,
+      "chapter": 2,
+      "scene": "mystery_hanuman",
+      "camera": "pan_right",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Devas bless child; power forgotten over time"
+    },
+    {
+      "id": 35,
+      "start": 68.0,
+      "end": 70.0,
+      "chapter": 2,
+      "scene": "devas_blessing_mandala",
+      "camera": "zoom_out",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Devas bless child; power forgotten over time"
+    },
+    {
+      "id": 36,
+      "start": 70.0,
+      "end": 72.0,
+      "chapter": 2,
+      "scene": "mystery_hanuman",
+      "camera": "tilt_up",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Devas bless child; power forgotten over time"
+    },
+    {
+      "id": 37,
+      "start": 72.0,
+      "end": 74.0,
+      "chapter": 2,
+      "scene": "devas_blessing_mandala",
+      "camera": "push_left",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Devas bless child; power forgotten over time"
+    },
+    {
+      "id": 38,
+      "start": 74.0,
+      "end": 76.0,
+      "chapter": 3,
+      "scene": "mystery_mountains_dawn",
+      "camera": "pan_left",
+      "mood": "ocean",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Vanara sena despairs at vast ocean shore"
+    },
+    {
+      "id": 39,
+      "start": 76.0,
+      "end": 78.0,
+      "chapter": 3,
+      "scene": "lanka_horizon_approach",
+      "camera": "push_right",
+      "mood": "ocean",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Vanara sena despairs at vast ocean shore"
+    },
+    {
+      "id": 40,
+      "start": 78.0,
+      "end": 80.0,
+      "chapter": 3,
+      "scene": "hanuman_ocean_launch",
+      "camera": "tilt_down",
+      "mood": "ocean",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Vanara sena despairs at vast ocean shore"
+    },
+    {
+      "id": 41,
+      "start": 80.0,
+      "end": 82.0,
+      "chapter": 3,
+      "scene": "mystery_mountains_dawn",
+      "camera": "zoom_in",
+      "mood": "ocean",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Vanara sena despairs at vast ocean shore"
+    },
+    {
+      "id": 42,
+      "start": 82.0,
+      "end": 84.0,
+      "chapter": 3,
+      "scene": "lanka_horizon_approach",
+      "camera": "pan_right",
+      "mood": "ocean",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Vanara sena despairs at vast ocean shore"
+    },
+    {
+      "id": 43,
+      "start": 84.0,
+      "end": 86.0,
+      "chapter": 3,
+      "scene": "hanuman_ocean_launch",
+      "camera": "zoom_out",
+      "mood": "ocean",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Vanara sena despairs at vast ocean shore"
+    },
+    {
+      "id": 44,
+      "start": 86.0,
+      "end": 88.0,
+      "chapter": 3,
+      "scene": "devas_blessing_mandala",
+      "camera": "tilt_up",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Jambavan reminds Hanuman; giant form rises"
+    },
+    {
+      "id": 45,
+      "start": 88.0,
+      "end": 90.0,
+      "chapter": 3,
+      "scene": "hanuman_vishwaroop",
+      "camera": "push_left",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Jambavan reminds Hanuman; giant form rises"
+    },
+    {
+      "id": 46,
+      "start": 90.0,
+      "end": 92.0,
+      "chapter": 3,
+      "scene": "devas_blessing_mandala",
+      "camera": "pan_left",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Jambavan reminds Hanuman; giant form rises"
+    },
+    {
+      "id": 47,
+      "start": 92.0,
+      "end": 94.0,
+      "chapter": 3,
+      "scene": "hanuman_ocean_fly_wide",
+      "camera": "push_right",
+      "mood": "ocean",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Single mighty leap soaring toward Lanka"
+    },
+    {
+      "id": 48,
+      "start": 94.0,
+      "end": 96.0,
+      "chapter": 3,
+      "scene": "hanuman_ocean_fly_close",
+      "camera": "tilt_down",
+      "mood": "ocean",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Single mighty leap soaring toward Lanka"
+    },
+    {
+      "id": 49,
+      "start": 96.0,
+      "end": 98.0,
+      "chapter": 4,
+      "scene": "ashok_vatika_sita",
+      "camera": "zoom_in",
+      "mood": "garden",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Ashok Vatika: meeting Mata Sita, Rama's ring"
+    },
+    {
+      "id": 50,
+      "start": 98.0,
+      "end": 100.0,
+      "chapter": 4,
+      "scene": "sita_blessing_hanuman",
+      "camera": "pan_right",
+      "mood": "garden",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Ashok Vatika: meeting Mata Sita, Rama's ring"
+    },
+    {
+      "id": 51,
+      "start": 100.0,
+      "end": 102.0,
+      "chapter": 4,
+      "scene": "ashok_vatika_sita",
+      "camera": "zoom_out",
+      "mood": "garden",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Ashok Vatika: meeting Mata Sita, Rama's ring"
+    },
+    {
+      "id": 52,
+      "start": 102.0,
+      "end": 104.0,
+      "chapter": 4,
+      "scene": "sita_blessing_hanuman",
+      "camera": "tilt_up",
+      "mood": "garden",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Ashok Vatika: meeting Mata Sita, Rama's ring"
+    },
+    {
+      "id": 53,
+      "start": 104.0,
+      "end": 106.0,
+      "chapter": 4,
+      "scene": "sita_blessing_hanuman",
+      "camera": "push_left",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mata Sita grants Ajar & Amar boon"
+    },
+    {
+      "id": 54,
+      "start": 106.0,
+      "end": 108.0,
+      "chapter": 4,
+      "scene": "ashok_vatika_sita",
+      "camera": "pan_left",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mata Sita grants Ajar & Amar boon"
+    },
+    {
+      "id": 55,
+      "start": 108.0,
+      "end": 110.0,
+      "chapter": 4,
+      "scene": "sita_blessing_hanuman",
+      "camera": "push_right",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mata Sita grants Ajar & Amar boon"
+    },
+    {
+      "id": 56,
+      "start": 110.0,
+      "end": 112.0,
+      "chapter": 4,
+      "scene": "ashok_vatika_sita",
+      "camera": "tilt_down",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mata Sita grants Ajar & Amar boon"
+    },
+    {
+      "id": 57,
+      "start": 112.0,
+      "end": 114.0,
+      "chapter": 4,
+      "scene": "sita_blessing_hanuman",
+      "camera": "zoom_in",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mata Sita grants Ajar & Amar boon"
+    },
+    {
+      "id": 58,
+      "start": 114.0,
+      "end": 116.0,
+      "chapter": 4,
+      "scene": "ashok_vatika_sita",
+      "camera": "pan_right",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mata Sita grants Ajar & Amar boon"
+    },
+    {
+      "id": 59,
+      "start": 116.0,
+      "end": 118.0,
+      "chapter": 4,
+      "scene": "mystery_eye_cosmic",
+      "camera": "zoom_out",
+      "mood": "dark",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Curiosity break: The real mystery remains..."
+    },
+    {
+      "id": 60,
+      "start": 118.0,
+      "end": 120.0,
+      "chapter": 4,
+      "scene": "mystery_eye_cosmic",
+      "camera": "tilt_up",
+      "mood": "dark",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Curiosity break: The real mystery remains..."
+    },
+    {
+      "id": 61,
+      "start": 120.0,
+      "end": 122.0,
+      "chapter": 4,
+      "scene": "rama_hanuman_finale",
+      "camera": "push_left",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Rama departs; Hanuman chooses to remain on earth"
+    },
+    {
+      "id": 62,
+      "start": 122.0,
+      "end": 124.0,
+      "chapter": 4,
+      "scene": "mystery_hanuman",
+      "camera": "pan_left",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Rama departs; Hanuman chooses to remain on earth"
+    },
+    {
+      "id": 63,
+      "start": 124.0,
+      "end": 126.0,
+      "chapter": 4,
+      "scene": "rama_hanuman_finale",
+      "camera": "push_right",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Rama departs; Hanuman chooses to remain on earth"
+    },
+    {
+      "id": 64,
+      "start": 126.0,
+      "end": 128.0,
+      "chapter": 4,
+      "scene": "mystery_hanuman",
+      "camera": "tilt_down",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Rama departs; Hanuman chooses to remain on earth"
+    },
+    {
+      "id": 65,
+      "start": 128.0,
+      "end": 130.0,
+      "chapter": 4,
+      "scene": "rama_hanuman_finale",
+      "camera": "zoom_in",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Rama departs; Hanuman chooses to remain on earth"
+    },
+    {
+      "id": 66,
+      "start": 130.0,
+      "end": 132.0,
+      "chapter": 4,
+      "scene": "mystery_hanuman",
+      "camera": "pan_right",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Rama departs; Hanuman chooses to remain on earth"
+    },
+    {
+      "id": 67,
+      "start": 132.0,
+      "end": 134.0,
+      "chapter": 4,
+      "scene": "mystery_eye_cosmic",
+      "camera": "zoom_out",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Known as Chiranjeevi — into the next Yuga"
+    },
+    {
+      "id": 68,
+      "start": 134.0,
+      "end": 136.0,
+      "chapter": 4,
+      "scene": "mystery_mountains_dawn",
+      "camera": "tilt_up",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Known as Chiranjeevi — into the next Yuga"
+    },
+    {
+      "id": 69,
+      "start": 136.0,
+      "end": 138.0,
+      "chapter": 5,
+      "scene": "mystery_mountains_dawn",
+      "camera": "push_left",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mahabharata era: Bhima seeks divine flower"
+    },
+    {
+      "id": 70,
+      "start": 138.0,
+      "end": 140.0,
+      "chapter": 5,
+      "scene": "bhima_meets_tail",
+      "camera": "pan_left",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mahabharata era: Bhima seeks divine flower"
+    },
+    {
+      "id": 71,
+      "start": 140.0,
+      "end": 142.0,
+      "chapter": 5,
+      "scene": "mystery_mountains_dawn",
+      "camera": "push_right",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mahabharata era: Bhima seeks divine flower"
+    },
+    {
+      "id": 72,
+      "start": 142.0,
+      "end": 144.0,
+      "chapter": 5,
+      "scene": "bhima_meets_tail",
+      "camera": "tilt_down",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Mahabharata era: Bhima seeks divine flower"
+    },
+    {
+      "id": 73,
+      "start": 144.0,
+      "end": 146.0,
+      "chapter": 5,
+      "scene": "bhima_meets_tail",
+      "camera": "zoom_in",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Elder monkey's tail blocks Bhima's path"
+    },
+    {
+      "id": 74,
+      "start": 146.0,
+      "end": 148.0,
+      "chapter": 5,
+      "scene": "bhima_meets_tail",
+      "camera": "pan_right",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Elder monkey's tail blocks Bhima's path"
+    },
+    {
+      "id": 75,
+      "start": 148.0,
+      "end": 150.0,
+      "chapter": 5,
+      "scene": "bhima_meets_tail",
+      "camera": "zoom_out",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Elder monkey's tail blocks Bhima's path"
+    },
+    {
+      "id": 76,
+      "start": 150.0,
+      "end": 152.0,
+      "chapter": 5,
+      "scene": "bhima_meets_tail",
+      "camera": "tilt_up",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Elder monkey's tail blocks Bhima's path"
+    },
+    {
+      "id": 77,
+      "start": 152.0,
+      "end": 154.0,
+      "chapter": 5,
+      "scene": "bhima_meets_tail",
+      "camera": "push_left",
+      "mood": "forest",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Elder monkey's tail blocks Bhima's path"
+    },
+    {
+      "id": 78,
+      "start": 154.0,
+      "end": 156.0,
+      "chapter": 5,
+      "scene": "bhima_straining_tail",
+      "camera": "pan_left",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Bhima strains with all might; tail unmoved!"
+    },
+    {
+      "id": 79,
+      "start": 156.0,
+      "end": 158.0,
+      "chapter": 5,
+      "scene": "bhima_straining_tail",
+      "camera": "push_right",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Bhima strains with all might; tail unmoved!"
+    },
+    {
+      "id": 80,
+      "start": 158.0,
+      "end": 160.0,
+      "chapter": 5,
+      "scene": "bhima_straining_tail",
+      "camera": "tilt_down",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Bhima strains with all might; tail unmoved!"
+    },
+    {
+      "id": 81,
+      "start": 160.0,
+      "end": 162.0,
+      "chapter": 5,
+      "scene": "hanuman_vishwaroop",
+      "camera": "zoom_in",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Bhima realizes it is Lord Hanuman!"
+    },
+    {
+      "id": 82,
+      "start": 162.0,
+      "end": 164.0,
+      "chapter": 5,
+      "scene": "hanuman_vishwaroop",
+      "camera": "pan_right",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Bhima realizes it is Lord Hanuman!"
+    },
+    {
+      "id": 83,
+      "start": 164.0,
+      "end": 166.0,
+      "chapter": 5,
+      "scene": "indra_vajra_storm",
+      "camera": "zoom_out",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Kurukshetra chariot flag; story continues"
+    },
+    {
+      "id": 84,
+      "start": 166.0,
+      "end": 168.0,
+      "chapter": 5,
+      "scene": "hanuman_vishwaroop",
+      "camera": "tilt_up",
+      "mood": "warm",
+      "flipX": true,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Kurukshetra chariot flag; story continues"
+    },
+    {
+      "id": 85,
+      "start": 168.0,
+      "end": 170.0,
+      "chapter": 5,
+      "scene": "mystery_hanuman",
+      "camera": "push_left",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Kurukshetra chariot flag; story continues"
+    },
+    {
+      "id": 86,
+      "start": 170.0,
+      "end": 172.0,
+      "chapter": 5,
+      "scene": "indra_vajra_storm",
+      "camera": "pan_left",
+      "mood": "warm",
+      "flipX": true,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Kurukshetra chariot flag; story continues"
+    },
+    {
+      "id": 87,
+      "start": 172.0,
+      "end": 174.0,
+      "chapter": 5,
+      "scene": "hanuman_vishwaroop",
+      "camera": "push_right",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Kurukshetra chariot flag; story continues"
+    },
+    {
+      "id": 88,
+      "start": 174.0,
+      "end": 176.0,
+      "chapter": 6,
+      "scene": "rama_hanuman_finale",
+      "camera": "tilt_down",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Tradition says Tulsidas received darshan"
+    },
+    {
+      "id": 89,
+      "start": 176.0,
+      "end": 178.0,
+      "chapter": 6,
+      "scene": "temple_bell_proof",
+      "camera": "zoom_in",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Tradition says Tulsidas received darshan"
+    },
+    {
+      "id": 90,
+      "start": 178.0,
+      "end": 180.0,
+      "chapter": 6,
+      "scene": "mystery_hanuman",
+      "camera": "pan_right",
+      "mood": "dawn",
+      "flipX": true,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Gandhamadan meditation & Ramkatha presence"
+    },
+    {
+      "id": 91,
+      "start": 180.0,
+      "end": 182.0,
+      "chapter": 6,
+      "scene": "mystery_mountains_dawn",
+      "camera": "zoom_out",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Gandhamadan meditation & Ramkatha presence"
+    },
+    {
+      "id": 92,
+      "start": 182.0,
+      "end": 184.0,
+      "chapter": 6,
+      "scene": "mystery_hanuman",
+      "camera": "tilt_up",
+      "mood": "dawn",
+      "flipX": true,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Gandhamadan meditation & Ramkatha presence"
+    },
+    {
+      "id": 93,
+      "start": 184.0,
+      "end": 186.0,
+      "chapter": 6,
+      "scene": "mystery_mountains_dawn",
+      "camera": "push_left",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Gandhamadan meditation & Ramkatha presence"
+    },
+    {
+      "id": 94,
+      "start": 186.0,
+      "end": 188.0,
+      "chapter": 6,
+      "scene": "mystery_hanuman",
+      "camera": "pan_left",
+      "mood": "dawn",
+      "flipX": true,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Gandhamadan meditation & Ramkatha presence"
+    },
+    {
+      "id": 95,
+      "start": 188.0,
+      "end": 190.0,
+      "chapter": 6,
+      "scene": "footprint_scroll_proof",
+      "camera": "push_right",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Is there scientific proof?"
+    },
+    {
+      "id": 96,
+      "start": 190.0,
+      "end": 192.0,
+      "chapter": 6,
+      "scene": "mystery_eye_cosmic",
+      "camera": "tilt_down",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Is there scientific proof?"
+    },
+    {
+      "id": 97,
+      "start": 192.0,
+      "end": 194.0,
+      "chapter": 6,
+      "scene": "footprint_scroll_proof",
+      "camera": "zoom_in",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Is there scientific proof?"
+    },
+    {
+      "id": 98,
+      "start": 194.0,
+      "end": 196.0,
+      "chapter": 6,
+      "scene": "mystery_eye_cosmic",
+      "camera": "pan_right",
+      "mood": "storm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Is there scientific proof?"
+    },
+    {
+      "id": 99,
+      "start": 196.0,
+      "end": 198.0,
+      "chapter": 6,
+      "scene": "footprint_scroll_proof",
+      "camera": "zoom_out",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Faith vs laboratory; viral photos"
+    },
+    {
+      "id": 100,
+      "start": 198.0,
+      "end": 200.0,
+      "chapter": 6,
+      "scene": "temple_bell_proof",
+      "camera": "tilt_up",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Faith vs laboratory; viral photos"
+    },
+    {
+      "id": 101,
+      "start": 200.0,
+      "end": 202.0,
+      "chapter": 6,
+      "scene": "footprint_scroll_proof",
+      "camera": "push_left",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Faith vs laboratory; viral photos"
+    },
+    {
+      "id": 102,
+      "start": 202.0,
+      "end": 204.0,
+      "chapter": 6,
+      "scene": "temple_bell_proof",
+      "camera": "pan_left",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Faith vs laboratory; viral photos"
+    },
+    {
+      "id": 103,
+      "start": 204.0,
+      "end": 206.0,
+      "chapter": 6,
+      "scene": "footprint_scroll_proof",
+      "camera": "push_right",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Faith vs laboratory; viral photos"
+    },
+    {
+      "id": 104,
+      "start": 206.0,
+      "end": 208.0,
+      "chapter": 6,
+      "scene": "temple_bell_proof",
+      "camera": "tilt_down",
+      "mood": "warm",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Faith vs laboratory; viral photos"
+    },
+    {
+      "id": 105,
+      "start": 208.0,
+      "end": 210.0,
+      "chapter": 6,
+      "scene": "mystery_hanuman",
+      "camera": "zoom_in",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Where are Hanuman's virtues within us?"
+    },
+    {
+      "id": 106,
+      "start": 210.0,
+      "end": 212.0,
+      "chapter": 6,
+      "scene": "mystery_mountains_dawn",
+      "camera": "pan_right",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Where are Hanuman's virtues within us?"
+    },
+    {
+      "id": 107,
+      "start": 212.0,
+      "end": 214.0,
+      "chapter": 6,
+      "scene": "mystery_hanuman",
+      "camera": "zoom_out",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Where are Hanuman's virtues within us?"
+    },
+    {
+      "id": 108,
+      "start": 214.0,
+      "end": 216.0,
+      "chapter": 6,
+      "scene": "mystery_mountains_dawn",
+      "camera": "tilt_up",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Where are Hanuman's virtues within us?"
+    },
+    {
+      "id": 109,
+      "start": 216.0,
+      "end": 218.0,
+      "chapter": 6,
+      "scene": "mystery_hanuman",
+      "camera": "push_left",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Where are Hanuman's virtues within us?"
+    },
+    {
+      "id": 110,
+      "start": 218.0,
+      "end": 220.0,
+      "chapter": 6,
+      "scene": "mystery_mountains_dawn",
+      "camera": "pan_left",
+      "mood": "dawn",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Where are Hanuman's virtues within us?"
+    },
+    {
+      "id": 111,
+      "start": 220.0,
+      "end": 222.0,
+      "chapter": 6,
+      "scene": "rama_hanuman_finale",
+      "camera": "push_right",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Courage, selfless help, humble strength"
+    },
+    {
+      "id": 112,
+      "start": 222.0,
+      "end": 224.0,
+      "chapter": 6,
+      "scene": "temple_bell_proof",
+      "camera": "tilt_down",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Courage, selfless help, humble strength"
+    },
+    {
+      "id": 113,
+      "start": 224.0,
+      "end": 226.0,
+      "chapter": 6,
+      "scene": "sita_blessing_hanuman",
+      "camera": "zoom_in",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Courage, selfless help, humble strength"
+    },
+    {
+      "id": 114,
+      "start": 226.0,
+      "end": 228.0,
+      "chapter": 6,
+      "scene": "hanuman_ocean_fly_wide",
+      "camera": "pan_right",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 0.0,
+      "desc": "Courage, selfless help, humble strength"
+    },
+    {
+      "id": 115,
+      "start": 228.0,
+      "end": 230.0,
+      "chapter": 6,
+      "scene": "temple_bell_proof",
+      "camera": "zoom_out",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Jai Shri Ram! Jai Hanuman! (Ending)"
+    },
+    {
+      "id": 116,
+      "start": 230.0,
+      "end": 232.0,
+      "chapter": 6,
+      "scene": "rama_hanuman_finale",
+      "camera": "tilt_up",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Jai Shri Ram! Jai Hanuman! (Ending)"
+    },
+    {
+      "id": 117,
+      "start": 232.0,
+      "end": 234.0,
+      "chapter": 6,
+      "scene": "temple_bell_proof",
+      "camera": "push_left",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Jai Shri Ram! Jai Hanuman! (Ending)"
+    },
+    {
+      "id": 118,
+      "start": 234.0,
+      "end": 236.0,
+      "chapter": 6,
+      "scene": "rama_hanuman_finale",
+      "camera": "pan_left",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Jai Shri Ram! Jai Hanuman! (Ending)"
+    },
+    {
+      "id": 119,
+      "start": 236.0,
+      "end": 238.296,
+      "chapter": 6,
+      "scene": "temple_bell_proof",
+      "camera": "push_right",
+      "mood": "temple",
+      "flipX": false,
+      "lightning": false,
+      "bellRing": 1.0,
+      "desc": "Jai Shri Ram! Jai Hanuman! (Ending)"
+    }
+  ],
+  "subtitles": [
+    {
+      "start": 0.0,
+      "end": 2.8,
+      "text": "क्या भगवान हनुमान आज भी जीवित हैं?"
+    },
+    {
+      "start": 2.8,
+      "end": 5.4,
+      "text": "सोचिए... आधी रात का समय है,"
+    },
+    {
+      "start": 5.8,
+      "end": 8.0,
+      "text": "हिमालय की एक शांत घाटी,"
+    },
+    {
+      "start": 8.1,
+      "end": 11.1,
+      "text": "चारों ओर बर्फ और गहरा सन्नाटा।"
+    },
+    {
+      "start": 11.6,
+      "end": 14.9,
+      "text": "तभी कहीं दूर से एक धीमी आवाज़ आती है—"
+    },
+    {
+      "start": 15.2,
+      "end": 19.2,
+      "text": "राम... राम... राम..."
+    },
+    {
+      "start": 19.4,
+      "end": 23.2,
+      "text": "करोड़ों भक्तों का विश्वास है कि ये आवाज़ आज भी गूँजती है,"
+    },
+    {
+      "start": 23.5,
+      "end": 26.9,
+      "text": "और इसे जपने वाले हैं पवनपुत्र हनुमान।"
+    },
+    {
+      "start": 27.2,
+      "end": 29.1,
+      "text": "पर क्या आज भी ये सच है?"
+    },
+    {
+      "start": 29.3,
+      "end": 31.6,
+      "text": "आज हम जानेंगे कि ग्रंथ क्या कहते हैं,"
+    },
+    {
+      "start": 31.7,
+      "end": 33.4,
+      "text": "मान्यताएँ क्या कहती हैं,"
+    },
+    {
+      "start": 33.5,
+      "end": 35.4,
+      "text": "और प्रमाण क्या कहते हैं।"
+    },
+    {
+      "start": 35.6,
+      "end": 38.0,
+      "text": "कहानी शुरू होती है उनके बचपन से।"
+    },
+    {
+      "start": 38.2,
+      "end": 43.0,
+      "text": "माता अंजनी के पुत्र नन्हे हनुमान ने आकाश में उगते सूरज को देखा।"
+    },
+    {
+      "start": 43.2,
+      "end": 46.0,
+      "text": "उन्हें लगा कि ये कोई पका हुआ फल है,"
+    },
+    {
+      "start": 46.0,
+      "end": 49.1,
+      "text": "और वे उसे पकड़ने के लिए आकाश में उड़ चले।"
+    },
+    {
+      "start": 49.2,
+      "end": 50.6,
+      "text": "देवता घबरा गए।"
+    },
+    {
+      "start": 50.6,
+      "end": 53.0,
+      "text": "इंद्र ने अपना वज्र चलाया,"
+    },
+    {
+      "start": 53.1,
+      "end": 55.2,
+      "text": "जो बालक की ठोड़ी पर लगा।"
+    },
+    {
+      "start": 55.4,
+      "end": 57.7,
+      "text": "संस्कृत में ठोड़ी को 'हनु' कहते हैं,"
+    },
+    {
+      "start": 57.9,
+      "end": 60.6,
+      "text": "और यहीं से उनका नाम पड़ा— हनुमान।"
+    },
+    {
+      "start": 61.1,
+      "end": 63.8,
+      "text": "कथा कहती है कि पवनदेव क्रोधित हो गए,"
+    },
+    {
+      "start": 64.0,
+      "end": 66.2,
+      "text": "और उन्होंने वायु रोक दी।"
+    },
+    {
+      "start": 66.4,
+      "end": 69.3,
+      "text": "तब देवताओं ने बालक को अनेक वरदान दिए,"
+    },
+    {
+      "start": 69.6,
+      "end": 72.9,
+      "text": "पर समय के साथ हनुमान अपनी शक्ति भूल गए।"
+    },
+    {
+      "start": 73.2,
+      "end": 78.8,
+      "text": "वर्षों बाद जब माता सीता की खोज में वानर सेना समुद्र किनारे पहुँची,"
+    },
+    {
+      "start": 79.1,
+      "end": 80.7,
+      "text": "तो सब निराश थे।"
+    },
+    {
+      "start": 81.0,
+      "end": 82.9,
+      "text": "सामने था विशाल सागर—"
+    },
+    {
+      "start": 83.5,
+      "end": 85.1,
+      "text": "पार कौन जाएगा?"
+    },
+    {
+      "start": 85.5,
+      "end": 88.8,
+      "text": "तब जामवंत ने हनुमान को उनकी शक्ति याद दिलाई।"
+    },
+    {
+      "start": 89.1,
+      "end": 92.8,
+      "text": "और फिर, हनुमान का रूप बढ़ने लगा।"
+    },
+    {
+      "start": 93.3,
+      "end": 96.6,
+      "text": "एक ही छलांग में वे लंका की ओर उड़ चले।"
+    },
+    {
+      "start": 97.0,
+      "end": 99.6,
+      "text": "अशोक वाटिका में उन्हें माता सीता मिलीं।"
+    },
+    {
+      "start": 99.8,
+      "end": 101.8,
+      "text": "उन्होंने श्रीराम की अँगूठी दी,"
+    },
+    {
+      "start": 101.9,
+      "end": 104.5,
+      "text": "और निराश सीता के मन में आशा जगाई।"
+    },
+    {
+      "start": 104.9,
+      "end": 107.6,
+      "text": "गोस्वामी तुलसीदास की रामचरितमानस में,"
+    },
+    {
+      "start": 107.8,
+      "end": 111.9,
+      "text": "सीता माता उन्हें अजर और अमर होने का आशीर्वाद देती हैं।"
+    },
+    {
+      "start": 112.1,
+      "end": 114.4,
+      "text": "अजर— यानी जिसे बुढ़ापा न आए।"
+    },
+    {
+      "start": 114.6,
+      "end": 116.8,
+      "text": "अमर— यानी जिसकी मृत्यु न हो।"
+    },
+    {
+      "start": 117.6,
+      "end": 120.5,
+      "text": "रामायण की परंपरा में एक और प्रसंग है।"
+    },
+    {
+      "start": 120.8,
+      "end": 123.3,
+      "text": "जब श्रीराम के पृथ्वी से विदा लेने का समय आया,"
+    },
+    {
+      "start": 123.6,
+      "end": 126.2,
+      "text": "तो हनुमान ने धरती पर ही रहने को चुना।"
+    },
+    {
+      "start": 126.5,
+      "end": 131.6,
+      "text": "उनकी इच्छा थी कि जब तक संसार में रामकथा कही जाए, तब तक वे जीवित रहें।"
+    },
+    {
+      "start": 132.1,
+      "end": 134.8,
+      "text": "इसीलिए उन्हें 'चिरंजीवी' कहा जाता है।"
+    },
+    {
+      "start": 135.1,
+      "end": 136.6,
+      "text": "अब चलते हैं अगले युग में।"
+    },
+    {
+      "start": 137.0,
+      "end": 140.4,
+      "text": "महाभारत का समय है। पांडव वनवास में थे।"
+    },
+    {
+      "start": 140.8,
+      "end": 143.6,
+      "text": "एक दिन भीम एक दिव्य फूल की खोज में निकले।"
+    },
+    {
+      "start": 143.8,
+      "end": 146.0,
+      "text": "रास्ते में एक बूढ़ा वानर लेटा था,"
+    },
+    {
+      "start": 146.2,
+      "end": 148.4,
+      "text": "और उसकी पूँछ रास्ता रोक रही थी।"
+    },
+    {
+      "start": 148.9,
+      "end": 150.5,
+      "text": "भीम ने कहा— अपनी पूँछ हटाओ।"
+    },
+    {
+      "start": 150.9,
+      "end": 154.2,
+      "text": "वानर ने कहा— मैं बूढ़ा हूँ, तुम्हीं हटा दो।"
+    },
+    {
+      "start": 154.7,
+      "end": 158.8,
+      "text": "भीम ने पूरी ताकत लगा दी, पर पूँछ हिली तक नहीं।"
+    },
+    {
+      "start": 159.2,
+      "end": 164.6,
+      "text": "तब भीम समझ गए कि यह कोई साधारण वानर नहीं, स्वयं हनुमान थे।"
+    },
+    {
+      "start": 165.0,
+      "end": 167.9,
+      "text": "मान्यता यह भी है कि कुरुक्षेत्र के युद्ध में,"
+    },
+    {
+      "start": 168.0,
+      "end": 170.9,
+      "text": "हनुमान अर्जुन के रथ की ध्वजा पर विराजमान रहे।"
+    },
+    {
+      "start": 171.1,
+      "end": 173.1,
+      "text": "और कहानी यहीं खत्म नहीं होती।"
+    },
+    {
+      "start": 173.4,
+      "end": 178.6,
+      "text": "लोक परंपरा कहती है कि सदियों बाद तुलसीदास जी को भी उनके दर्शन हुए।"
+    },
+    {
+      "start": 179.0,
+      "end": 183.8,
+      "text": "आज भी कई लोग मानते हैं कि वे हिमालय के गंधमादन क्षेत्र में तपस्या करते हैं,"
+    },
+    {
+      "start": 183.9,
+      "end": 188.3,
+      "text": "और जहाँ भी रामकथा होती है, वहाँ किसी न किसी रूप में पहुँच जाते हैं।"
+    },
+    {
+      "start": 188.7,
+      "end": 191.4,
+      "text": "तो क्या इसका कोई वैज्ञानिक प्रमाण है?"
+    },
+    {
+      "start": 191.8,
+      "end": 196.9,
+      "text": "सच यह है कि नहीं, अब तक ऐसा कोई प्रमाण नहीं मिला है।"
+    },
+    {
+      "start": 197.2,
+      "end": 200.2,
+      "text": "इंटरनेट पर घूमने वाले विशाल पदचिह्न हों,"
+    },
+    {
+      "start": 200.3,
+      "end": 203.2,
+      "text": "या रहस्यमयी तस्वीरें— इनसे कुछ साबित नहीं होता।"
+    },
+    {
+      "start": 203.6,
+      "end": 208.5,
+      "text": "यह आस्था का विषय है, और आस्था को हर बार प्रयोगशाला में नहीं तोला जाता।"
+    },
+    {
+      "start": 208.9,
+      "end": 212.2,
+      "text": "शायद असली प्रश्न यह नहीं कि हनुमान कहाँ हैं?"
+    },
+    {
+      "start": 212.5,
+      "end": 216.5,
+      "text": "असली प्रश्न यह है कि उनके गुण हमारे भीतर कहाँ हैं?"
+    },
+    {
+      "start": 216.8,
+      "end": 219.4,
+      "text": "जब आप डर के बावजूद आगे बढ़ते हैं,"
+    },
+    {
+      "start": 219.6,
+      "end": 222.5,
+      "text": "जब आप बिना स्वार्थ किसी की मदद करते हैं,"
+    },
+    {
+      "start": 222.7,
+      "end": 225.8,
+      "text": "जब आप शक्तिशाली होकर भी विनम्र रहते हैं—"
+    },
+    {
+      "start": 226.1,
+      "end": 228.8,
+      "text": "तब हनुमान की कथा जीवित रहती है।"
+    },
+    {
+      "start": 229.2,
+      "end": 232.6,
+      "text": "आप क्या मानते हैं? अपनी बात कमेंट में ज़रूर लिखें।"
+    },
+    {
+      "start": 232.7,
+      "end": 235.4,
+      "text": "और ऐसी ही कथाओं के लिए चैनल से जुड़े रहें।"
+    },
+    {
+      "start": 235.7,
+      "end": 238.296,
+      "text": "जय श्री राम! जय हनुमान!"
+    }
+  ]
+}

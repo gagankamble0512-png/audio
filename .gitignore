@@ -1,0 +1,5 @@
+video/node_modules/
+video/build/
+video/public/audio/sfx_and_music.wav
+__pycache__/
+*.log
